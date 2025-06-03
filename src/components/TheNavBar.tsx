@@ -31,24 +31,15 @@ interface MenuItem {
   items?: MenuItem[];
 }
 
-interface Navbar1Props {
-  logo?: {
-    url: string;
-    src: string;
-    alt: string;
-    title: string;
-  };
-  menu?: MenuItem[];
-}
-
-const Navbar1 = ({
-  logo = {
+const TheNavBar = () => {
+  const logo = {
     url: "/",
     src: "https://i.postimg.cc/K8hRJCqz/strawberry.png",
     alt: "logo",
     title: "Petits Fruits de la Baie",
-  },
-  menu = [
+  };
+
+  const menu = [
     {
       title: "Accueil", url: "/"
     },
@@ -78,15 +69,14 @@ const Navbar1 = ({
       title: "Nous contacter",
       url: "/contact",
     },
-  ],
-}: Navbar1Props) => {
+  ];
+
   return (
     <section className="py-4">
       <div className="container mx-auto">
-        {/* Desktop Menu */}
+        {/* Menu pour les écrans larges (Desktop) */}
         <nav className="hidden justify-center lg:flex">
           <div className="flex items-center gap-6">
-            {/* Logo */}
             <a href={logo.url} className="flex items-center gap-2">
               <img src={logo.src} className="max-h-8" alt={logo.alt} />
               <span className="text-lg font-semibold tracking-tighter">
@@ -103,10 +93,9 @@ const Navbar1 = ({
           </div>
         </nav>
 
-        {/* Mobile Menu */}
+        {/* Menu pour les écrans mobiles */}
         <div className="block lg:hidden">
           <div className="flex items-center justify-between">
-            {/* Logo */}
             <a href={logo.url} className="flex items-center gap-2">
               <img src={logo.src} className="max-h-8" alt={logo.alt} />
             </a>
@@ -147,7 +136,7 @@ const renderMenuItem = (item: MenuItem) => {
     return (
       <NavigationMenuItem key={item.title}>
         <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
-        <NavigationMenuContent className="bg-popover text-popover-foreground w-[300px]"> {/* Ajout de w-[300px] */}
+        <NavigationMenuContent className="bg-popover text-popover-foreground w-[300px]">
           {item.items.map((subItem) => (
             <NavigationMenuLink asChild key={subItem.title} className="w-full">
               <SubMenuLink item={subItem} />
@@ -212,4 +201,4 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
   );
 };
 
-export { Navbar1 };
+export { TheNavBar };

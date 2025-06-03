@@ -1,7 +1,7 @@
 import type { AppProps } from "next/app";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/globals.css";
-import { Navbar1 } from "@/components/navbar1";
+import { TheNavBar } from "@/components/TheNavBar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <div className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <Navbar1 />
+      <TheNavBar />
       <Component {...pageProps} />
     </div>
   );
