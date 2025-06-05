@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <div className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <div className={`${geistSans.variable} ${geistMono.variable} antialiased pt-20`}>
       <TheNavBar />
       <Component {...pageProps} />
     </div>

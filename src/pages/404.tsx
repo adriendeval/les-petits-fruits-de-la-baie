@@ -5,7 +5,7 @@ export default function NotFound() {
     return (
         <div className="flex flex-col items-center justify-center">
             <h1 className="text-8xl w-full text-center font-bold">404</h1>
-            <h1 className="py-8 text-4xl w-full text-center">Page non trouvée</h1>
+            <h1 className="pt-8 text-4xl w-full text-center">Page non trouvée</h1>
             <p className="text-center">Désolé, la page que vous cherchez n'existe pas.</p>
             <motion.button
                 whileHover={{ scale: 1.05 }}

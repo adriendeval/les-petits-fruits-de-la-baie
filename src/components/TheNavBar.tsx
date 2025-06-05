@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Carrot, Cherry, Menu } from "lucide-react";
 
 import {
@@ -32,6 +33,19 @@ interface MenuItem {
 }
 
 const TheNavBar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 0);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   const logo = {
     url: "/",
     src: "https://i.postimg.cc/K8hRJCqz/strawberry.png",
@@ -41,7 +55,8 @@ const TheNavBar = () => {
 
   const menu = [
     {
-      title: "Accueil", url: "/"
+      title: "Accueil",
+      url: "/",
     },
     {
       title: "Nos produits",
@@ -49,7 +64,8 @@ const TheNavBar = () => {
       items: [
         {
           title: "Fruits",
-          description: "Découvrez nos fruits frais et savoureux, cultivés localement.",
+          description:
+            "Découvrez nos fruits frais et savoureux, cultivés localement.",
           icon: <Cherry className="size-5 shrink-0" />,
           url: "/fruits",
         },
@@ -72,10 +88,14 @@ const TheNavBar = () => {
   ];
 
   return (
-    <section className="py-4">
+    <section>
       <div className="container mx-auto">
         {/* Menu pour les écrans larges (Desktop) */}
-        <nav className="hidden justify-center lg:flex">
+        <nav
+          className={`hidden lg:flex justify-center items-center fixed top-0 left-0 right-0 z-50 px-4 py-2 transition-colors ${isScrolled ? "bg-white" : "bg-transparent"}`}
+          style={{ height: 'auto' }}
+        >
+
           <div className="flex items-center gap-6">
             <a href={logo.url} className="flex items-center gap-2">
               <img src={logo.src} className="max-h-8" alt={logo.alt} />
@@ -94,14 +114,14 @@ const TheNavBar = () => {
         </nav>
 
         {/* Menu pour les écrans mobiles */}
-        <div className="block lg:hidden">
+        <div className={`block  lg:hidden fixed top-0 left-0 right-0 z-50 px-4 py-2 transition-colors ${isScrolled ? "bg-white" : "bg-transparent"}`}>
           <div className="flex items-center justify-between">
             <a href={logo.url} className="flex items-center gap-2">
               <img src={logo.src} className="max-h-8" alt={logo.alt} />
             </a>
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon">
+                <Button variant="outline" size="icon" className="bg-background">
                   <Menu className="size-4" />
                 </Button>
               </SheetTrigger>
