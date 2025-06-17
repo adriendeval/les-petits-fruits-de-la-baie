@@ -32,10 +32,10 @@ export default function Home() {
         }}
         className="relative items-center justify-center text-center z-[1] -top-16 md:-top-24 sm:-top-16"
       >
-        <h1 className="py-2 font-bold text-shadow-lg text-4xl md:text-6xl sm:text-4xl">
+        <h1 className="py-2 font-bold text-shadow-lg text-4xl md:text-7xl sm:text-5xl">
           Les Petits Fruits de la Baie
         </h1>
-        <h3 className="text-2xl md:text-4xl text-shadow-lg sm:text-2xl">
+        <h3 className="text-2xl md:text-5xl text-shadow-lg sm:text-3xl">
           Producteur de fruits à St-Méloir-des-Ondes
         </h3>
         <br />
