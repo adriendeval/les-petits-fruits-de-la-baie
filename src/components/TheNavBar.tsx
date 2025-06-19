@@ -114,7 +114,7 @@ const TheNavBar = () => {
         </nav>
 
         {/* Menu pour les écrans mobiles */}
-        <div className={`block  lg:hidden fixed top-0 left-0 right-0 z-50 px-4 py-2 transition-colors ${isScrolled ? "bg-white" : "bg-transparent"}`}>
+        <div className={`block  lg:hidden fixed top-0 left-0 right-0 z-50 px-4 py-2 transition-colors ${isScrolled ? "bg-white shadow-sm shadow-gray-400/50" : "bg-transparent"}`}>
           <div className="flex items-center justify-between">
             <a href={logo.url} className="flex items-center gap-2">
               <img src={logo.src} className="max-h-8" alt={logo.alt} />
