@@ -48,7 +48,7 @@ const TheNavBar = () => {
 
   const logo = {
     url: "/",
-    src: "https://i.postimg.cc/K8hRJCqz/strawberry.png",
+    src: "/logo.png",
     alt: "logo",
     title: "Petits Fruits de la Baie",
   };
@@ -92,7 +92,7 @@ const TheNavBar = () => {
       <div className="container mx-auto">
         {/* Menu pour les écrans larges (Desktop) */}
         <nav
-          className={`hidden lg:flex justify-center items-center fixed top-0 left-0 right-0 z-50 px-4 py-2 transition-colors ${isScrolled ? "bg-white" : "bg-transparent"}`}
+          className={`hidden lg:flex justify-center items-center fixed top-0 left-0 right-0 z-50 px-4 py-2 transition-colors ${isScrolled ? "bg-white shadow-md shadow-gray-400/50" : "bg-transparent"}`}
           style={{ height: 'auto' }}
         >
 
