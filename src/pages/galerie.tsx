@@ -1,7 +1,19 @@
+import TitreGalerie from './../components/galerie/sections/titre-galerie';
+import ListeImages from './../components/galerie/sections/liste-images';
+import Head from 'next/head';
+
 export default function Galerie() {
     return (
-    <div>
-            <h1 className="text-4xl w-full text-center">Galerie de photos</h1>
-    </div>
+        <div>
+
+            <Head>
+                <title>Galerie photos de nos produits - Les Petits Fruits de la Baie</title>
+            </Head>
+
+            <TitreGalerie />
+
+            <ListeImages />
+
+        </div>
     );
 }
