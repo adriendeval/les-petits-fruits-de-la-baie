@@ -1,7 +1,21 @@
+import BesoinInformations from '@/components/legumes/sections/besoin-informations';
+import TitreLegumes from '@/components/legumes/sections/titre-legumes';
+import VenteLegumes from '@/components/legumes/sections/vente-legumes';
+import Head from 'next/head';
+
 export default function Legumes() {
     return (
     <div>
-            <h1 className="text-4xl w-full text-center">Légumes</h1>
+        <Head>
+            <title>Vente de légumes BIO</title>
+        </Head>
+
+        <TitreLegumes />
+
+        <VenteLegumes />
+
+        <BesoinInformations />
+
     </div>
     );
 }
