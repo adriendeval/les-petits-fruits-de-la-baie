@@ -3,10 +3,9 @@ import Presentation from "@/components/accueil/sections/presentation"
 import RetrouvezNous from "@/components/accueil/sections/retrouvez-nous";
 import NosActivites from './../components/accueil/sections/nos-activites';
 import AvisGoogle from "@/components/accueil/sections/avis-google";
-
-import Head from "next/head";
 import CarteContact from "@/components/accueil/sections/carte-contact";
-
+import NousContacter from "@/components/accueil/sections/nous-contacter";
+import Head from "next/head";
 
 export default function Home() {
   return (
@@ -27,6 +26,8 @@ export default function Home() {
       <AvisGoogle />
 
       <CarteContact />
+
+      <NousContacter />
 
     </div>
   );
