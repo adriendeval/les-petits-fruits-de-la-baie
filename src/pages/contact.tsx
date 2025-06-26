@@ -1,7 +1,17 @@
+import TitreContact from "@/components/nous-contacter/sections/titre-contact";
+import FormulaireContact from "@/components/nous-contacter/sections/formulaire-contact";
+import CarteContact from "@/components/nous-contacter/sections/carte-contact";
+
 export default function Contact() {
   return (
     <div>
-      <h1 className="text-4xl w-full text-center">Nous contacter</h1>
+      
+      <TitreContact />
+
+      <FormulaireContact />
+
+      <CarteContact />
+      
     </div>
   );
 }
